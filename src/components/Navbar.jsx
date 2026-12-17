@@ -16,13 +16,13 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <NavLink to="/">Homepage</NavLink>
+              <NavLink to="/home">Homepage</NavLink>
             </li>
             <li>
               <NavLink to="/about">About</NavLink>
             </li>
             <li>
-              <NavLink to="/login">Login</NavLink>
+              <NavLink to="/">Login</NavLink>
             </li>
             <li>
               <NavLink to="/register">Register</NavLink>
