@@ -1,22 +1,21 @@
 import { useEffect } from 'react'
-import { Outlet, useNavigate } from 'react-router'
+import { Outlet, useNavigate, useRouteLoaderData } from 'react-router'
 
 function ProtectedLayout() {
-    const navigate = useNavigate()
+  const navigate = useNavigate()
+  const { token } = useRouteLoaderData('root-user')
 
-    useEffect(() => { 
-        const isLogin = localStorage.getItem("paw2-auth")
+  useEffect(() => {
+    if (!token) {
+      navigate('/')
+    }
+  }, [token, navigate])
 
-        if(!isLogin) {
-            navigate('/')
-        }
-    }, [])
-
-    return (
-        <main>
-            <Outlet />
-        </main>
-    )
+  return (
+    <main>
+      <Outlet />
+    </main>
+  )
 }
 
 export default ProtectedLayout
